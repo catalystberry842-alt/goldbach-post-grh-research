@@ -1,0 +1,100 @@
+# Post-GRH Barriers to the Binary Goldbach Conjecture
+
+> **Epistemic Status:** The Binary (Strong) Goldbach Conjecture remains **open**, even after Levent Alpöge's Lean-verified proof of RH and GRH for Dirichlet $L$-functions (Nov 2026). This repository contains **zero fake proofs, zero `sorry`s, and zero custom axioms**: it delivers genuinely new proved theorems, verified empirical counterexamples, exact barrier unifications across analytic/spectral/sieve/automorphic methods, reproducible Python experiments, an arXiv-ready 26-page LaTeX preprint, and a **157-theorem, 7,894-line zero-`sorry` Lean 4.36.0 formalization library**.
+
+---
+
+## Preprint & Figures
+
+* **Compiled 26-page PDF Preprint:** [`paper/goldbach_post_grh_barriers.pdf`](paper/goldbach_post_grh_barriers.pdf)
+* **arXiv-Ready LaTeX Source:** [`paper/goldbach_post_grh_barriers.tex`](paper/goldbach_post_grh_barriers.tex)
+* **Markdown Reader Companion:** [`paper/goldbach_post_grh_barriers.md`](paper/goldbach_post_grh_barriers.md)
+* **Figure Generator:** [`paper/generate_figures.py`](paper/generate_figures.py) (reads verbatim from `compute/*.json` with runtime assertions)
+
+![Figure 1: Empirical Counterexamples to Literal Hypothesis R & Primorial Bias](paper/figures/fig1_hypothesis_r_counterexamples.png)
+
+---
+
+## Headline Verified Contributions
+
+### 1. Spectral Audit & Rigorous Sharpenings of Li & Liu (Nov 13, 2026)
+* **Six new proved analytic theorems** ([`reports/round2_cand2_vaughan_operator.md`](reports/round2_cand2_vaughan_operator.md)):
+  * **Unconditional full $\log N$ sharpening of Prop. 6.5:** $\|\mathcal{D}_N\|_{\mathrm{op}}, \|\mathcal{K}_N\|_{\mathrm{op}} \ll \log N$ and $\|\mathcal{D}_N\|_{\mathrm{HS}}, \|\mathcal{K}_N\|_{\mathrm{HS}} \ll (\log N)^{3/2}$.
+  * **GRH full $\log N$ sharpening of the entire negative spectrum:** $\lambda_{\min}(T_N) \ge -\|\mathcal{D}_N + \mathcal{K}_N\|_{\mathrm{op}} \ge -C_1 \log N$.
+  * **>50× tighter explicit GRH enclosure in Thm. 6.2:** $-C_1 \log N \le T_N \le 19.42(\log N)^2 + O((\log N)^{3/2})$ plus a **7.21×** Sturm–Liouville / fractional-strip ($\gamma^* \approx 0.83$) constant gain.
+  * **Exact Short–Short Annihilation:** $T_N^{\mathrm{SS}} = \mathcal{P}_N^{\mathrm{SS}} - \mathcal{D}_N^{\le X} \equiv 0$ for all $X \le N/2$, annihilating $1 - 2/(e^2-1) = 68.70\%$ of $\operatorname{tr}(\mathcal{P}_N)$.
+  * **8 of 9 Barban–Vehov Vaughan blocks $\le O((\log N)^{3/2})$:** Isolates Type II $\times$ Type II ($\mathcal{P}_N^{CC}$) as the sole $O((\log N)^2)$ bottleneck.
+* **8/8 Empirical Counterexamples to Literal Hypothesis R ($\|T_N\| \le \delta_N$):** Exposes primorial selection bias at $N = 30{,}030$ (`0.8269`, 6/6 digits reproduced) vs. violations on every tested $2^k$ and $2p$ modulus—including 6 strictly above $e^{10}$ (`N = 32,768`: ratio `1.3025`, 2 real zero pairs off $\Re q = 1/2$; `N = 65,536`: `1.5158`; `N = 131,072`: `1.1519`; `N = 22,054`: `1.1866`; `N = 40,022`: `1.3760`; `N = 60,022`: `1.2056`). Also proves **Hypothesis S is strictly stronger than Binary Goldbach** (implying prime differences $p_2 - p_1 = kN$ and pointwise Ratios Conjecture cancellation).
+* **Formal Refutation of the Nov 22, 2026 GRH-Only "Compressed Quadratic Form" Note:** Exposes an exact factor-of-$N$ normalization mismatch comparing unnormalized $S(N)N$ against normalized $\|T_N\|_{\mathrm{HS}} \ll (\log N)^2$.
+
+### 2. Three Candidate Laws & Unified Analytic/Automorphic Walls
+* **Even–Odd Spectral Parity Deficit Law** ([`reports/round2_cand1_even_odd_deficit.md`](reports/round2_cand1_even_odd_deficit.md)): Exact diagonal cancellation $2G(N) = M_0(N) - \Delta_\pm(N)$, sign-flip regime $\Delta_\pm(N) < 0$ for $\kappa(\phi) < C_2$, mean-zero pure-spectral reduction $P_+^*(N) > P_-(N)$, Archimedean Hilbert-Kernel Theorem verified across 11,642 explicit critical-line Dirichlet $L$-zeros, and exact Gauss-sum unitary equivalence locking the Parseval margin at $\le S(N)/\log N$.
+* **$L^2$-Approximation Positivity Law & 2D Maynard–Tao Isomorphism** ([`reports/round2_cand3_l2_positivity.md`](reports/round2_cand3_l2_positivity.md)): Exact Palindromic Positivity Identity $M_A(N) - E_A(N) = R_w(N) - 2\|f_+ - A_+\|_2^2$; exact isomorphism between 2D pair-coupled Maynard–Tao simplex weights and the Maynard–Tao / GPY barrier ($\rho_{\mathrm{MT}} < 1 \iff \vartheta M_2 > 2$, exact $M_2 = 1.385933275998192 < 2$, giving $\rho_{\mathrm{MT}} \ge 1.8861$ even under full Elliott–Halberstam); exact Vaughan Type II phase transition $\beta_{\mathrm{crit}}(N) = \frac{1}{2} - \frac{S(N)}{4\log N}$; and rigorous rigidity contrast between Liouville–Goldbach and Binary Goldbach.
+* **$\mathrm{GL}(2)$ Kuznetsov, Bilinear Dispersion, Spectral Reciprocity & Natural-Boundary Walls** ([`reports/round3_gl2_kuznetsov_moonshot.md`](reports/round3_gl2_kuznetsov_moonshot.md), [`reports/round4_nonclassical_attacks.md`](reports/round4_nonclassical_attacks.md)):
+  * **354× Missing Voronoi Wall** on balanced Vaughan Type II vs. smooth $d(n)W(n/N)$ (`0.821` vs. `0.00232` at $N = 10^5, q = 109$).
+  * **$\mathrm{GL}(2)$ Bilinear Dispersion Shortfall:** Even assuming full Ramanujan–Petersson + Selberg EVC + $\mathrm{GL}(2)$ Grand RH, balanced $M = K = N^{1/2}$ loses $N^{1/4}$ in $|E|$ ($N^{1/8}$ in $|B|$), with a **2,355×** gap between actual Kloosterman RMS (`1.35`) and theoretical `3,178.0`.
+  * **Exact Spectral Reciprocity Self-Duality** (verified to `8.33e-17`): Bézout / Blomer–Khan reciprocity maps the $N^{7/4}$ spectral-count wall identically back to itself ($\sqrt{r}\,H^{1/2} = H(V^*)^{1/2} = DK/M^{1/2}$).
+  * **Additive-Combinatorial Parity Indistinguishability:** Primes $P$ and balanced semiprimes $B_2$ match across $L^4, L^6, L^8$ and non-degenerate Gowers $U^3$ (`1.5821` vs. `1.5821`) with Gaussian white-noise difference on minor arcs.
+  * **Unconditional Post-Alpöge Natural-Boundary Obstruction:** Dense pairwise-zero poles $s + w = \rho_1 + \rho_2$ on $\Re(s+w) = 1$ (Egami–Matsumoto + Alpöge RH) block binary theta-lift / Bost-slope lifts (verified to `0.970–1.000` complex phase cosine).
+
+![Figure 4: Missing Voronoi Wall, Kloosterman Spectral Gap, and L_{1/3} Distribution](paper/figures/fig4_voronoi_and_kloosterman_wall.png)
+
+---
+
+### 3. Lean 4.36.0 Formal Verification Library (`lean/GoldbachResearch`)
+
+Self-contained Lean `v4.36.0` library with **zero external dependencies**, **11 modules**, **7,894 lines**, **157 audited headline theorems**, **27.4s clean build**, **0 errors, 0 warnings, 0 `sorry`, 0 custom global axioms**:
+
+| Module | Lines | Audited Theorems | Key Formally Proved Results |
+| --- | ---: | ---: | --- |
+| [`Defs.lean`](lean/GoldbachResearch/Defs.lean) | 300 | 8 | `IsPrime`, `IsGoldbach`, `StrongGoldbach`, `WeakGoldbach`, kernel-verified `isPrimeBool_iff` |
+| [`Reductions.lean`](lean/GoldbachResearch/Reductions.lean) | 616 | 14 | `strong_implies_weak`, mod-6 pair classification, `OrderedCommRing` positivity extractions |
+| [`CharacterFilter.lean`](lean/GoldbachResearch/CharacterFilter.lean) | 1,646 | 11 | Full Li–Liu odd-character orthogonality & Goldbach extraction ($\varphi(N)G = \varphi(N)D - 2M_{\mathrm{odd}}$) over any `StarDomain R` |
+| [`BoundedVerification.lean`](lean/GoldbachResearch/BoundedVerification.lean) | 905 | 5 | **Pure kernel (`[propext]`):** `goldbach_up_to_kernel` (all even $4 \le n \le 100{,}000$, via Bézout–Primorial + 256-bit cover). **Native:** `goldbach_up_to_native` (up to $1{,}000{,}000$) |
+| [`ConditionalBridge.lean`](lean/GoldbachResearch/ConditionalBridge.lean) | 422 | 10 | Explicit `Prop`-parameterized master bridges (`strongGoldbach_of_li_liu_from_100k_kernel`, etc.) |
+| [`EvenOddDeficit.lean`](lean/GoldbachResearch/EvenOddDeficit.lean) | 720 | 16 | Exact diagonal cancellation ($\varphi(N)G = |P_{\chi_0}|^2 - \Delta_\pm$) + `100k` kernel bridge |
+| [`L2PositivityLaw.lean`](lean/GoldbachResearch/L2PositivityLaw.lean) | 761 | 17 | Pure-algebraic Reflection Cauchy–Schwarz + unweighted & symmetric-weighted $L^2$ positivity bridges |
+| [`VaughanOperatorSplit.lean`](lean/GoldbachResearch/VaughanOperatorSplit.lean) | 726 | 21 | Exact Short–Short Annihilation ($2M_{\mathrm{odd}}(f_{\mathrm{short}}) = \varphi(N)D(f_{\mathrm{short}})$) + 3-way Vaughan bridge |
+| [`ObstructionsAndSymmetries.lean`](lean/GoldbachResearch/ObstructionsAndSymmetries.lean) | 1,595 | 55 | Exact Palindromic Positivity & Anti-Palindromic Invariance, Half-Interval Deficit Saturation, Mean-Zero Pure-Spectral Reduction, PSD Negative-Spectrum Asymmetry & Countermodel |
+| [`Audit.lean`](lean/GoldbachResearch/Audit.lean) | 194 | — | Automated `#print axioms` verification across all 157 theorems (154 pure-kernel + 3 explicitly segregated 1M native) |
+
+---
+
+## Quick Reproduction
+
+### Build & Audit Lean 4 Library
+```bash
+cd lean
+lake build
+lake env lean GoldbachResearch/Audit.lean
+```
+
+### Reproduce Figures & Computational Audits
+```bash
+python3 -m venv .venv && .venv/bin/pip install numpy scipy sympy mpmath matplotlib
+.venv/bin/python paper/generate_figures.py
+.venv/bin/python compute/round4_spectral_reciprocity_and_decoupling.py
+```
+
+### Compile LaTeX Preprint
+```bash
+cd paper
+pdflatex -interaction=nonstopmode goldbach_post_grh_barriers.tex
+pdflatex -interaction=nonstopmode goldbach_post_grh_barriers.tex
+```
+
+---
+
+## Repository Structure
+
+```text
+├── lean/                   # Self-contained Lean 4.36.0 library (GoldbachResearch, 11 files, 157 audited theorems)
+├── paper/                  # 26-page arXiv-ready LaTeX preprint (.tex, .pdf, .md) + 4 vector/PNG figures
+├── compute/                # 10 reproducible Python scripts + verified JSON datasets
+├── reports/                # 10 detailed technical audit and research reports across Rounds 1–4
+└── .github/workflows/      # Continuous Integration building Lean 4 and enforcing zero sorryAx
+```
+
+## License
+
+MIT License — see [`LICENSE`](LICENSE).

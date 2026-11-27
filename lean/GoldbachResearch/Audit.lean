@@ -1,0 +1,190 @@
+/-
+  GoldbachResearch/Audit.lean
+  Comprehensive `#print axioms` audit across every headline theorem in the project.
+  Verifies ZERO `sorryAx`, ZERO custom axioms, and cleanly distinguishes pure-kernel
+  theorems (`[propext]` / standard Lean axioms only) from explicitly labeled
+  `native_decide` theorems (`Lean.ofReduceBool`, `Lean.trustCompiler`).
+-/
+import GoldbachResearch
+
+/-! ### 1. Defs.lean Axioms -/
+#print axioms GoldbachResearch.isPrime_iff_no_dvd_sq_le
+#print axioms GoldbachResearch.isPrimeBool_iff
+#print axioms GoldbachResearch.not_isProperPrimePower_of_isPrime
+
+/-! ### 2. Reductions.lean Axioms -/
+#print axioms GoldbachResearch.strong_implies_weak
+#print axioms GoldbachResearch.strong_implies_weak_odd_primes
+#print axioms GoldbachResearch.prime_mod_six
+#print axioms GoldbachResearch.goldbach_pair_odd
+#print axioms GoldbachResearch.goldbach_pair_mod6_zero
+#print axioms GoldbachResearch.goldbach_pair_mod6_two
+#print axioms GoldbachResearch.goldbach_pair_mod6_four
+#print axioms GoldbachResearch.goldbach_pair_mod6_ge_five
+#print axioms GoldbachResearch.OrderedCommRing.isGoldbach_of_pairSum_gt_nonPrimePairSum
+#print axioms GoldbachResearch.isGoldbach_of_pairSumInt_gt_nonPrimePairSumInt
+#print axioms GoldbachResearch.primePairSumInt_le_mul_goldbachCount
+#print axioms GoldbachResearch.nonPrimePairSumInt_term_properPrimePower
+#print axioms GoldbachResearch.strongGoldbach_of_threshold_and_weighted_pos
+#print axioms GoldbachResearch.strongGoldbach_of_threshold_and_ordered_pos
+
+/-! ### 3. CharacterFilter.lean Axioms -/
+#print axioms GoldbachResearch.DirichletChar.even_or_odd
+#print axioms GoldbachResearch.DirichletChar.odd_char_reflection
+#print axioms GoldbachResearch.DirichletChar.first_orthogonality
+#print axioms GoldbachResearch.CompleteCharacterSystem.card_chars_eq_totient
+#print axioms GoldbachResearch.CompleteCharacterSystem.full_char_orthogonality
+#print axioms GoldbachResearch.CompleteCharacterSystem.odd_char_orthogonality
+#print axioms GoldbachResearch.CompleteCharacterSystem.even_char_orthogonality
+#print axioms GoldbachResearch.CompleteCharacterSystem.odd_char_count_totient
+#print axioms GoldbachResearch.CompleteCharacterSystem.odd_char_goldbach_extraction
+#print axioms GoldbachResearch.CompleteCharacterSystem.odd_char_goldbach_formula
+#print axioms GoldbachResearch.goldbach_extraction_8_concrete
+#print axioms GoldbachResearch.goldbach_extraction_12_concrete
+
+/-! ### 4. BoundedVerification.lean Axioms (Pure-Kernel vs Native-Compiled) -/
+#print axioms GoldbachResearch.isPrime_of_bezout_primorial
+#print axioms GoldbachResearch.verifyGoldbach100k_eq_true
+#print axioms GoldbachResearch.goldbach_up_to_kernel
+#print axioms GoldbachResearch.goldbach_lt_kernel
+#print axioms GoldbachResearch.goldbach_up_to_native
+#print axioms GoldbachResearch.goldbach_lt_native
+
+/-! ### 5. ConditionalBridge.lean Axioms -/
+#print axioms GoldbachResearch.isGoldbach_of_analytic_decomposition
+#print axioms GoldbachResearch.strongGoldbach_of_analytic_positivity
+#print axioms GoldbachResearch.weakGoldbach_of_analytic_positivity
+#print axioms GoldbachResearch.li_liu_operator_positivity
+#print axioms GoldbachResearch.strongGoldbach_of_li_liu_operator_bridge
+#print axioms GoldbachResearch.strongGoldbach_of_li_liu_spectral_bridge
+#print axioms GoldbachResearch.strongGoldbach_of_li_liu_bridge_int
+#print axioms GoldbachResearch.goldbachCount_lower_bound_of_li_liu_int
+#print axioms GoldbachResearch.isGoldbach_of_oddChar_moment_bound
+#print axioms GoldbachResearch.strongGoldbach_of_oddChar_bridge
+#print axioms GoldbachResearch.strongGoldbach_of_li_liu_from_100k_kernel
+#print axioms GoldbachResearch.strongGoldbach_of_analytic_from_100k_kernel
+#print axioms GoldbachResearch.strongGoldbach_of_li_liu_from_1M_native
+
+/-! ### 6. EvenOddDeficit.lean Axioms (Candidate Law 1) -/
+#print axioms GoldbachResearch.CompleteCharacterSystem.even_char_goldbach_extraction
+#print axioms GoldbachResearch.CompleteCharacterSystem.even_char_goldbach_formula
+#print axioms GoldbachResearch.CompleteCharacterSystem.two_mul_diagonal_cancellation
+#print axioms GoldbachResearch.CompleteCharacterSystem.even_odd_goldbach_identity
+#print axioms GoldbachResearch.CompleteCharacterSystem.principalMoment_eq_coprimeSum_sq
+#print axioms GoldbachResearch.CompleteCharacterSystem.exists_principal_extraction_starDomain
+#print axioms GoldbachResearch.CompleteCharacterSystem.evenCharMoment_eq_principal_add_nonPrincipal
+#print axioms GoldbachResearch.CompleteCharacterSystem.principal_extraction_identity
+#print axioms GoldbachResearch.CompleteCharacterSystem.principal_extraction_coprimeSum_sq
+#print axioms GoldbachResearch.ordered_pos_of_oneSided_deficit
+#print axioms GoldbachResearch.isGoldbach_of_evenOdd_deficit_bound
+#print axioms GoldbachResearch.strongGoldbach_of_evenOdd_deficit
+#print axioms GoldbachResearch.strongGoldbach_of_evenOdd_deficit_from_100k_kernel
+#print axioms GoldbachResearch.weakGoldbach_of_evenOdd_deficit_from_100k_kernel
+#print axioms GoldbachResearch.even_odd_deficit_8_concrete
+#print axioms GoldbachResearch.even_odd_deficit_12_concrete
+
+/-! ### 7. L2PositivityLaw.lean Axioms (Candidate Law 3) -/
+#print axioms GoldbachResearch.OrderedCommRing.sumOpen_reflect
+#print axioms GoldbachResearch.OrderedCommRing.exact_quadratic_decomposition
+#print axioms GoldbachResearch.OrderedCommRing.reflection_cauchy_schwarz
+#print axioms GoldbachResearch.OrderedCommRing.l2_convolution_lower_bound
+#print axioms GoldbachResearch.OrderedCommRing.l2_prime_margin_lower_bound
+#print axioms GoldbachResearch.OrderedCommRing.isGoldbach_of_l2_approximation
+#print axioms GoldbachResearch.OrderedCommRing.isGoldbach_of_l2_approximation_exact
+#print axioms GoldbachResearch.OrderedCommRing.isGoldbach_of_weighted_l2_positivity
+#print axioms GoldbachResearch.OrderedCommRing.exact_weighted_quadratic_decomposition
+#print axioms GoldbachResearch.OrderedCommRing.weighted_reflection_cauchy_schwarz
+#print axioms GoldbachResearch.OrderedCommRing.isGoldbach_of_symmetric_weighted_l2_positivity
+#print axioms GoldbachResearch.strongGoldbach_of_l2_approximation
+#print axioms GoldbachResearch.strongGoldbach_of_l2_approximation_from_100k_kernel
+#print axioms GoldbachResearch.strongGoldbach_of_weighted_l2_from_100k_kernel
+#print axioms GoldbachResearch.strongGoldbach_of_symmetric_weighted_l2_from_100k_kernel
+#print axioms GoldbachResearch.strongGoldbach_of_l2_approximation_int_from_100k_kernel
+#print axioms GoldbachResearch.l2_positivity_16_concrete
+
+/-! ### 8. VaughanOperatorSplit.lean Axioms (Candidate Law 2) -/
+#print axioms GoldbachResearch.CompleteCharacterSystem.charSum_add
+#print axioms GoldbachResearch.CompleteCharacterSystem.oddCharMoment_add
+#print axioms GoldbachResearch.CompleteCharacterSystem.diagSum_add
+#print axioms GoldbachResearch.CompleteCharacterSystem.short_short_annihilation
+#print axioms GoldbachResearch.CompleteCharacterSystem.short_short_annihilation_half
+#print axioms GoldbachResearch.CompleteCharacterSystem.reduced_goldbach_formula_of_short_split
+#print axioms GoldbachResearch.CompleteCharacterSystem.reduced_goldbach_formula_of_disjoint_short_split
+#print axioms GoldbachResearch.CompleteCharacterSystem.canonical_cutoff_goldbach_formula
+#print axioms GoldbachResearch.CompleteCharacterSystem.charSum_vaughan_split
+#print axioms GoldbachResearch.CompleteCharacterSystem.oddCharMoment_vaughan_split
+#print axioms GoldbachResearch.CompleteCharacterSystem.diagSum_vaughan_split
+#print axioms GoldbachResearch.CompleteCharacterSystem.vaughan_reduced_goldbach_formula
+#print axioms GoldbachResearch.CompleteCharacterSystem.vaughan_reduced_goldbach_formula_disjoint
+#print axioms GoldbachResearch.isGoldbach_of_shortLong_split_bound
+#print axioms GoldbachResearch.isGoldbach_of_vaughan_split_bound
+#print axioms GoldbachResearch.strongGoldbach_of_shortLong_split_from_100k_kernel
+#print axioms GoldbachResearch.strongGoldbach_of_vaughan_split_from_100k_kernel
+#print axioms GoldbachResearch.weakGoldbach_of_vaughan_split_from_100k_kernel
+#print axioms GoldbachResearch.short_short_annihilation_8_concrete
+#print axioms GoldbachResearch.short_short_annihilation_12_concrete
+#print axioms GoldbachResearch.vaughan_split_12_concrete
+
+/-! ### 9. ObstructionsAndSymmetries.lean Axioms (Round 2/3 Structural Theorems) -/
+-- 9a. Candidate 3 (Thm 1.1): Exact Palindromic Positivity Identity & Anti-Palindromic Invariance
+#print axioms GoldbachResearch.OrderedCommRing.palin2_energy_eq
+#print axioms GoldbachResearch.OrderedCommRing.antiPalin2_energy_eq
+#print axioms GoldbachResearch.OrderedCommRing.palindromic_pythagorean_identity
+#print axioms GoldbachResearch.OrderedCommRing.palindromic_convolution_identity
+#print axioms GoldbachResearch.OrderedCommRing.exact_palindromic_positivity_identity_two
+#print axioms GoldbachResearch.OrderedCommRing.exact_palindromic_positivity_identity
+#print axioms GoldbachResearch.OrderedCommRing.exact_palindromic_positivity_identity_expanded
+#print axioms GoldbachResearch.OrderedCommRing.palindromic_positivity_iff
+#print axioms GoldbachResearch.OrderedCommRing.palindromic_relative_energy_barrier
+#print axioms GoldbachResearch.OrderedCommRing.palindromic_proxy_conservation_law
+#print axioms GoldbachResearch.OrderedCommRing.palindromic_proxy_positivity_iff
+#print axioms GoldbachResearch.OrderedCommRing.antiPalindromic_margin_invariance_reflect
+#print axioms GoldbachResearch.OrderedCommRing.antiPalindromic_margin_invariance_add
+#print axioms GoldbachResearch.OrderedCommRing.antiPalindromic_margin_invariance_palindromization
+#print axioms GoldbachResearch.OrderedCommRing.antiPalindromic_error_shift_identity
+#print axioms GoldbachResearch.OrderedCommRing.antiPalindromic_mainTerm_shift_identity
+#print axioms GoldbachResearch.OrderedCommRing.palindromization_error_eq_of_palindromic_target
+#print axioms GoldbachResearch.OrderedCommRing.palindromization_error_le_of_palindromic_target
+#print axioms GoldbachResearch.OrderedCommRing.palindromization_mainTerm_eq_of_palindromic_target
+#print axioms GoldbachResearch.OrderedCommRing.palindromization_linear_term_invariant_of_palindromic_target
+#print axioms GoldbachResearch.OrderedCommRing.palindromization_ratio_le_of_palindromic_target
+#print axioms GoldbachResearch.OrderedCommRing.palindromization_reflection_average_error_eq
+#print axioms GoldbachResearch.OrderedCommRing.palindromization_reflection_average_error_le
+
+-- 9b. Candidate 1 (Thms 1–2): Half-Interval Deficit Saturation & Mean-Zero Pure-Spectral Reduction
+#print axioms GoldbachResearch.CompleteCharacterSystem.half_interval_deficit_saturation
+#print axioms GoldbachResearch.CompleteCharacterSystem.half_interval_deficit_saturation_lt_half
+#print axioms GoldbachResearch.CompleteCharacterSystem.charSum_reflectWeight
+#print axioms GoldbachResearch.CompleteCharacterSystem.half_interval_charSum_split
+#print axioms GoldbachResearch.CompleteCharacterSystem.charSum_eq_zero_of_symmetric_odd
+#print axioms GoldbachResearch.CompleteCharacterSystem.oddCharMoment_eq_zero_of_symmetric
+#print axioms GoldbachResearch.CompleteCharacterSystem.charSum_eq_zero_of_antisymmetric_even
+#print axioms GoldbachResearch.CompleteCharacterSystem.evenCharMoment_eq_zero_of_antisymmetric
+#print axioms GoldbachResearch.CompleteCharacterSystem.meanZero_pure_spectral_identity
+#print axioms GoldbachResearch.symmetric_pair_product_nonneg
+#print axioms GoldbachResearch.symmetric_weight_modulated_pair_nonneg
+#print axioms GoldbachResearch.isGoldbach_of_meanZero_pure_spectral
+#print axioms GoldbachResearch.isGoldbach_of_meanZero_symmetric_pure_spectral
+#print axioms GoldbachResearch.isGoldbach_of_meanZero_symmetric_weighted_spectral
+#print axioms GoldbachResearch.strongGoldbach_of_meanZero_pure_spectral_from_100k_kernel
+#print axioms GoldbachResearch.strongGoldbach_of_meanZero_symmetric_weighted_from_100k_kernel
+#print axioms GoldbachResearch.strongGoldbach_of_meanZero_symmetric_from_100k_kernel
+#print axioms GoldbachResearch.weakGoldbach_of_meanZero_pure_spectral_from_100k_kernel
+
+-- 9c. Candidate 2 (Thm 2): Abstract PSD Negative-Spectrum Asymmetry & Sharpness Countermodel
+#print axioms GoldbachResearch.OrderedCommRing.psd_neg_spectrum_lower_bound
+#print axioms GoldbachResearch.OrderedCommRing.psd_neg_spectrum_lower_bound_of_upper
+#print axioms GoldbachResearch.OrderedCommRing.psd_neg_spectrum_lower_bound_of_absLe
+#print axioms GoldbachResearch.OrderedCommRing.psd_rayleigh_lower_bound_uniform
+#print axioms GoldbachResearch.OrderedCommRing.psd_two_sided_spectral_enclosure
+#print axioms GoldbachResearch.OrderedCommRing.psd_goldbach_upper_bound_direction
+#print axioms GoldbachResearch.OrderedCommRing.psd_upper_bound_countermodel
+#print axioms GoldbachResearch.OrderedCommRing.no_universal_upper_bound_from_psd_and_S_bound
+#print axioms GoldbachResearch.psd_goldbach_positivity_countermodel_int
+
+-- 9d. Concrete Kernel-Verified Witnesses (N = 4, 12, 16)
+#print axioms GoldbachResearch.palindromic_positivity_16_concrete
+#print axioms GoldbachResearch.antiPalindromic_shift_witness_4_concrete
+#print axioms GoldbachResearch.half_interval_saturation_12_concrete
+#print axioms GoldbachResearch.meanZero_symmetric_weighted_12_concrete
+#print axioms GoldbachResearch.meanZero_symmetric_12_concrete

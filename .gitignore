@@ -1,0 +1,28 @@
+# Python virtual environment and caches
+.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Lean 4 build artifacts
+lean/.lake/
+lean/lake-packages/
+
+# Third-party reference PDFs/extracts (cited in preprint; not redistributed)
+papers/
+
+# LaTeX auxiliary files (keep source .tex, figures, and final .pdf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+*.swp
+*.swo
