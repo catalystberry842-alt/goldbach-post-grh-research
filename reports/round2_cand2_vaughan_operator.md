@@ -3,8 +3,8 @@
 **Research Target:** Determine whether splitting Li & Liu's odd-character Hardy-space operator $T_N = P_N - D_N - K_N$ via (a) a short–long Dirichlet cutoff $X = N^\theta$, (b) the full holomorphic Vaughan identity $-L'/L = A_U + B_{U,V} + C_{U,V}$, or (c) test-vector / positive-cone / Hardy-denominator $(1+s)^{-\gamma}$ optimization can strictly beat Li & Liu's Theorem 6.2 GRH baseline $\|T_N\|_{\text{op}} \le \|T_N\|_{\text{HS}} \ll (\log N)^2$ — and determine whether it can reach $O(\log N)$, $O(1)$, or $o(S(N))$ (Hypothesis S).
 
 **Reproducible Code & Verified Data:**
-- Script: [`cand2_vaughan_operator_split.py`](file:///home/antigravity/goldbach-research/compute/cand2_vaughan_operator_split.py) (reuses verified Hurwitz/FFT primitives from [`li_liu_operator_audit.py`](file:///home/antigravity/goldbach-research/compute/li_liu_operator_audit.py); peak RAM $< 900\text{ MB}$, runtime `378.5 s`)
-- Raw JSON output: [`cand2_vaughan_operator_results.json`](file:///home/antigravity/goldbach-research/compute/cand2_vaughan_operator_results.json)
+- Script: [`cand2_vaughan_operator_split.py`](../compute/cand2_vaughan_operator_split.py) (reuses verified Hurwitz/FFT primitives from [`li_liu_operator_audit.py`](../compute/li_liu_operator_audit.py); peak RAM $< 900\text{ MB}$, runtime `378.5 s`)
+- Raw JSON output: [`cand2_vaughan_operator_results.json`](../compute/cand2_vaughan_operator_results.json)
 - Built-in unit checks passed to machine precision: Hurwitz $L, L', L'/L$ vs. direct Dirichlet sum ($\le 3.3 \times 10^{-9}$, $G$ vs. $L'/L = 1.18 \times 10^{-15}$); Sharp and Barban–Vehov Smoothed Vaughan identity $A + B + C = -g_\chi$ on $\Gamma_N$ ($\le 1.83 \times 10^{-15}$); exact Jordan-totient diagonal evaluation $D_N^{(i,j)}$ vs. direct sum ($\le 1.68 \times 10^{-9}$); fractional Riesz vector $v_{N, \gamma}$ at $\gamma = 1$ vs. exact $v_N$ ($|Q_\gamma - Q_{\text{ex}}| = 1.08 \times 10^{-11}$).
 
 ---

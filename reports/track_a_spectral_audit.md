@@ -2,9 +2,9 @@
 
 **Audit Target:** Jiamin Li & Jianya Liu, *"A Conditional Proof of the Goldbach Conjecture"* (63 pp., Nov 13, 2026), and the subsequent ResearchGate note *"Binary Goldbach under GRH via a Compressed Quadratic Form Estimate"* (Nov 22, 2026).  
 **Reproducible Code & Artifacts:**
-- [`li_liu_operator_audit.py`](file:///home/antigravity/goldbach-research/compute/li_liu_operator_audit.py) $\to$ [`li_liu_audit_results.json`](file:///home/antigravity/goldbach-research/compute/li_liu_audit_results.json)
-- [`hypothesis_r_stress_test.py`](file:///home/antigravity/goldbach-research/compute/hypothesis_r_stress_test.py) $\to$ [`hypothesis_r_stress_results.json`](file:///home/antigravity/goldbach-research/compute/hypothesis_r_stress_results.json)
-- [`verify_prime_diff_and_rmt.py`](file:///home/antigravity/goldbach-research/compute/verify_prime_diff_and_rmt.py)
+- [`li_liu_operator_audit.py`](../compute/li_liu_operator_audit.py) $\to$ [`li_liu_audit_results.json`](../compute/li_liu_audit_results.json)
+- [`hypothesis_r_stress_test.py`](../compute/hypothesis_r_stress_test.py) $\to$ [`hypothesis_r_stress_results.json`](../compute/hypothesis_r_stress_results.json)
+- [`verify_prime_diff_and_rmt.py`](../compute/verify_prime_diff_and_rmt.py)
 
 ---
 
@@ -133,7 +133,7 @@ In Li & Liu's framework, **two distinct normalizations** of the weighted Goldbac
 
 ### 3.2 Numerical Scaling Table (Normalized vs. Unnormalized Units)
 
-From [`li_liu_operator_audit.py`](file:///home/antigravity/goldbach-research/compute/li_liu_operator_audit.py) (Part 1B, $c_\phi = 0.163897$, $Q_\infty = 5.75576$):
+From [`li_liu_operator_audit.py`](../compute/li_liu_operator_audit.py) (Part 1B, $c_\phi = 0.163897$, $Q_\infty = 5.75576$):
 
 | $N$ | $S(N)$ | Norm. Main $c_\phi S(N)$ | Exact $G(N)$ | $\|r(N)\|$ | $\delta_N$ | $(\log N)^2$ | Norm. GRH $Q_\infty(\log N)^2$ | Unnorm. Main $N c_\phi S(N)$ | Unnorm. GRH $N Q_\infty (\log N)^2$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -187,7 +187,7 @@ $$\frac{\mathrm{tr}(\Sigma_N)}{(\log N)^2} \to \frac{\pi(1 - e^{-2})}{4} = 0.679
 
 Because $M = \varphi(N)/2 \gg r_{\text{eff}}(\Sigma_N) \asymp \log N$, for $M$ i.i.d. complex Gaussian vectors $f_j \sim \mathcal{CN}(0, \Sigma_N)$ the sample-covariance CLT gives $\sqrt{M}(\hat\Sigma_M - \Sigma_N) \xrightarrow{d} \Sigma_N^{1/2} G\,\Sigma_N^{1/2}$ where $G \sim \mathrm{GUE}$, yielding exact scaling:
 $$\|T_N^{\text{GUE}}\|_{\text{HS}} \sim \frac{\sqrt{2}\,\mathrm{tr}(\Sigma_N)}{\sqrt{\varphi(N)}} \sim 0.960401\,\frac{(\log N)^2}{\sqrt{\varphi(N)}}, \qquad \|T_N^{\text{GUE}}\|_{\text{op}} \sim C_{\text{op}}^{\text{GUE}}(c=1)\,\frac{(\log N)^{3/2}}{\sqrt{\varphi(N)}}.$$
-Numerical evaluation of $\Sigma_L^{1/2} G \Sigma_L^{1/2}$ in [`hypothesis_r_stress_test.py`](file:///home/antigravity/goldbach-research/compute/hypothesis_r_stress_test.py) gives:
+Numerical evaluation of $\Sigma_L^{1/2} G \Sigma_L^{1/2}$ in [`hypothesis_r_stress_test.py`](../compute/hypothesis_r_stress_test.py) gives:
 
 | $L = \log N$ | Grid Nodes | $\mathrm{tr}(\Sigma_L)/L^2$ | $\|\Sigma_L\|_{\text{op}}/L$ | $C_{\text{hs}}^{\text{GUE}}$ | $C_{\text{op}}^{\text{GUE}}$ (mean $\pm$ std) | $C_{\text{op}}^{\text{GUE}} / \sqrt{C_2}$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -197,7 +197,7 @@ Numerical evaluation of $\Sigma_L^{1/2} G \Sigma_L^{1/2}$ in [`hypothesis_r_stre
 | 30.0 | 1067 | 0.6253 | 1.1031 | 0.8835 | $1.5795 \pm 0.0826$ | 1.9440 |
 | 45.0 | 1201 | 0.6077 | 1.1202 | 0.8576 | $1.6097 \pm 0.0784$ | 1.9811 |
 
-**Crucial arithmetic discovery (sub-Gaussian hyperuniformity):** Comparing actual arithmetic $T_N$ against i.i.d. complex Gaussian draws from the *exact same* empirical covariance matrix $P_N$ at $N = 2310$ ($M = 240$, [`verify_prime_diff_and_rmt.py`](file:///home/antigravity/goldbach-research/compute/verify_prime_diff_and_rmt.py)) reveals:
+**Crucial arithmetic discovery (sub-Gaussian hyperuniformity):** Comparing actual arithmetic $T_N$ against i.i.d. complex Gaussian draws from the *exact same* empirical covariance matrix $P_N$ at $N = 2310$ ($M = 240$, [`verify_prime_diff_and_rmt.py`](../compute/verify_prime_diff_and_rmt.py)) reveals:
 - $\mathbb{E}[\|f_\chi\|^2] = 43.2368$, $\mathrm{Std}_{\text{arith}}(\|f_\chi\|^2) = 12.4322$ vs. $\mathrm{Std}_{\text{Gauss}} = \|P_N\|_{\text{HS}} = 13.8874$ (ratio $0.895$),
 - **i.i.d. Gaussian draws from $P_N$:** $\|T\|_{\text{op}} = 1.6772 \pm 0.2124$, $\|T\|_{\text{HS}} = 2.8018$,
 - **Actual arithmetic $T_N$:** $\|T_N\|_{\text{op}} = 0.7429$, $\|T_N\|_{\text{HS}} = 1.7068$ — a **$2.26\times$ operator-norm suppression** and **$1.64\times$ HS-norm suppression**!
@@ -227,7 +227,7 @@ Both the unconditional prime-pair count (Appendix B.1–B.3) and the boundary op
 
 ### 5.2 Fixed-$c = 0.25$ Sweep ($N = 30 \dots 10{,}000$): Component Cancellation & Pointwise $E_N$
 
-From [`li_liu_operator_audit.py`](file:///home/antigravity/goldbach-research/compute/li_liu_operator_audit.py) (Part 3A, $\alpha = 0.25/\log N$, $\beta = 1/8$, $T_{\max} = 18$, $h = 0.125$, 578 nodes):
+From [`li_liu_operator_audit.py`](../compute/li_liu_operator_audit.py) (Part 3A, $\alpha = 0.25/\log N$, $\beta = 1/8$, $T_{\max} = 18$, $h = 0.125$, 578 nodes):
 
 | $N$ | $\varphi(N)$ | $\|P_N\|_{\text{op}}$ | $\|D_N\|_{\text{op}}$ | $\|K_N\|_{\text{op}}$ | $\|T_N\|_{\text{op}}$ | $\|T_N\|_{\text{HS}}$ | $P_N(\alpha,\alpha)$ | $D_N(2\alpha)$ | $K_N(\alpha,\alpha)$ | $E_N(\alpha,\alpha)$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -298,7 +298,7 @@ Choose any two smooth compactly supported weights $\phi_1 \in C_c^\infty([1/4, 1
 
 Therefore, under $\mathrm{GRH}(N)$, the bilinear form $\langle T_N v_{\phi_1}, v_{\phi_2} \rangle_{H_N}$ is **identically equal** to the Hardy–Littlewood prime-difference error for $m - n = N$:
 $$\langle T_N v_{\phi_1}, v_{\phi_2} \rangle_{H_N} = \frac{1}{N} \sum_{\substack{m - n = N \\ (nm, N) = 1}} \Lambda(n)\Lambda(m)\phi_1\!\left(\frac{n}{N}\right)\phi_2\!\left(\frac{m}{N}\right) - S(N)\int_0^\infty \phi_1(u)\phi_2(u+1)\,du.$$
-Direct Mellin verification in [`verify_prime_diff_and_rmt.py`](file:///home/antigravity/goldbach-research/compute/verify_prime_diff_and_rmt.py) confirms this identity cleanly:
+Direct Mellin verification in [`verify_prime_diff_and_rmt.py`](../compute/verify_prime_diff_and_rmt.py) confirms this identity cleanly:
 - $N = 210$: $I_P = +0.4889$ vs. exact prime-difference correlation $+0.4876$; $I_D = -5.4\times 10^{-4}$ (exact $0$); $I_K = +0.5143$ vs. exact $S(210)C_{12}(1) = +0.5194$; $\langle T_N v_{\phi_1}, v_{\phi_2}\rangle = -0.0248$ vs. exact error $-0.0318$.
 - $N = 1000$: $I_P = +0.2279$ vs. $+0.2272$; $I_D = -3.4\times 10^{-4}$; $I_K = +0.2147$ vs. $+0.2164$; $\langle T_N v_{\phi_1}, v_{\phi_2}\rangle = +0.0135$ vs. $+0.0108$.
 
@@ -323,6 +323,6 @@ Li & Liu's construction is a remarkably clean, exact spectral re-packaging of th
 ## 7. Reproducibility Manifest
 
 All numerical and symbolic verifications can be reproduced cleanly under 2 GB RAM using `/home/antigravity/goldbach-research/.venv/bin/python`:
-1. [`verify_prime_diff_and_rmt.py`](file:///home/antigravity/goldbach-research/compute/verify_prime_diff_and_rmt.py) (~10 s): SymPy symbolic identities, Appendix B.1–B.3 exact count ($r_G(30030) = 905$), asymmetric prime-difference bilinear identity, and arithmetic vs. Gaussian RMT hyperuniformity comparison.
-2. [`li_liu_operator_audit.py`](file:///home/antigravity/goldbach-research/compute/li_liu_operator_audit.py) (~4.5 min, saves [`li_liu_audit_results.json`](file:///home/antigravity/goldbach-research/compute/li_liu_audit_results.json)): Lemma 3.1 exact checks, normalized vs. unnormalized scaling table, Beta/Mellin/Hardy norm checks, $c = 0.25$ scaling sweep, $c = 1$ initial audit, and high-resolution verification at $N = 30030, 32768, 22054$.
-3. [`hypothesis_r_stress_test.py`](file:///home/antigravity/goldbach-research/compute/hypothesis_r_stress_test.py) (~7.5 min, saves [`hypothesis_r_stress_results.json`](file:///home/antigravity/goldbach-research/compute/hypothesis_r_stress_results.json)): Asymptotic GUE RMT limits ($L = 10\dots 45$), large-$N$ Hypothesis R stress test up to $N = 510{,}510$ and $2^{17} = 131{,}072$, and exact 16-digit $C_2$ Appendix B.4 match at $N = 30030$.
+1. [`verify_prime_diff_and_rmt.py`](../compute/verify_prime_diff_and_rmt.py) (~10 s): SymPy symbolic identities, Appendix B.1–B.3 exact count ($r_G(30030) = 905$), asymmetric prime-difference bilinear identity, and arithmetic vs. Gaussian RMT hyperuniformity comparison.
+2. [`li_liu_operator_audit.py`](../compute/li_liu_operator_audit.py) (~4.5 min, saves [`li_liu_audit_results.json`](../compute/li_liu_audit_results.json)): Lemma 3.1 exact checks, normalized vs. unnormalized scaling table, Beta/Mellin/Hardy norm checks, $c = 0.25$ scaling sweep, $c = 1$ initial audit, and high-resolution verification at $N = 30030, 32768, 22054$.
+3. [`hypothesis_r_stress_test.py`](../compute/hypothesis_r_stress_test.py) (~7.5 min, saves [`hypothesis_r_stress_results.json`](../compute/hypothesis_r_stress_results.json)): Asymptotic GUE RMT limits ($L = 10\dots 45$), large-$N$ Hypothesis R stress test up to $N = 510{,}510$ and $2^{17} = 131{,}072$, and exact 16-digit $C_2$ Appendix B.4 match at $N = 30030$.

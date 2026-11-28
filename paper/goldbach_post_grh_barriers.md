@@ -1,6 +1,6 @@
 # Post-GRH Barriers to the Binary Goldbach Conjecture: Spectral Sharpenings and Counterexamples to Li–Liu's Operator Framework, a 2D Maynard–Tao $L^2$ Isomorphism, $\mathrm{GL}(2)$ Dispersion Shortfalls, and a Kernel-Verified Lean 4 Library
 
-**LaTeX Preprint:** [`goldbach_post_grh_barriers.tex`](goldbach_post_grh_barriers.tex) | **Compiled PDF (24 pp.):** [`goldbach_post_grh_barriers.pdf`](goldbach_post_grh_barriers.pdf) | **Figure Script:** [`generate_figures.py`](generate_figures.py)  
+**LaTeX Preprint:** [`goldbach_post_grh_barriers.tex`](goldbach_post_grh_barriers.tex) | **Compiled PDF (26 pp.):** [`goldbach_post_grh_barriers.pdf`](goldbach_post_grh_barriers.pdf) | **Figure Script:** [`generate_figures.py`](generate_figures.py)  
 **Date:** November 27, 2026 | **Subjects:** Number Theory (`math.NT`), Logic in Computer Science (`cs.LO`)
 
 ---
@@ -95,7 +95,7 @@ Following the November 2026 Lean-verified proof of the Generalized Riemann Hypot
 
 ## 6. Machine-Checked Formalization in Lean 4.36.0 (`GoldbachResearch`)
 
-- **Project Root:** [`/home/antigravity/goldbach-research/lean/`](../lean/) | **Lean Reports:** [`track_d_lean_formalization.md`](../reports/track_d_lean_formalization.md), [`round2_lean_candidate_laws.md`](../reports/round2_lean_candidate_laws.md), [`round3_lean_obstructions.md`](../reports/round3_lean_obstructions.md).
+- **Project Root:** [`lean/`](../lean/) | **Lean Reports:** [`track_d_lean_formalization.md`](../reports/track_d_lean_formalization.md), [`round2_lean_candidate_laws.md`](../reports/round2_lean_candidate_laws.md), [`round3_lean_obstructions.md`](../reports/round3_lean_obstructions.md).
 - **Build & Audit:** **11 files, 7,894 lines, 157 audited headline theorems**, zero external dependencies (zero Mathlib), **0 `sorry`**, **0 `admit`**, **0 `unsafe`**, **0 custom axioms**, `27.4s` clean build (`< 700 MB` RAM).
 
 | Module | Lines | Audited Theorems | Key Formalized Results |

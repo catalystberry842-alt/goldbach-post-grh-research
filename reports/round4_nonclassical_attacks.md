@@ -2,8 +2,8 @@
 
 **Status:** Complete, Analytically Proved & Numerically Verified ($N$ up to $200{,}000$; runtime `30.77 s`, Peak RAM `434.3 MB`)  
 **Reproducible Code & Verified Dataset:**
-- Script: [`round4_spectral_reciprocity_and_decoupling.py`](file:///home/antigravity/goldbach-research/compute/round4_spectral_reciprocity_and_decoupling.py)
-- Raw JSON data: [`round4_nonclassical_results.json`](file:///home/antigravity/goldbach-research/compute/round4_nonclassical_results.json)
+- Script: [`round4_spectral_reciprocity_and_decoupling.py`](../compute/round4_spectral_reciprocity_and_decoupling.py)
+- Raw JSON data: [`round4_nonclassical_results.json`](../compute/round4_nonclassical_results.json)
 - Built-in exact unit checks verified to machine precision:
   - **Attack 1:** Exact Step-1 Poisson–Bézout identity on Goldbach parameters ($N = 10{,}000, r = 101 \cdot 103$) verified to `8.88e-15`; exact full 2-step Primal $\equiv$ Mid $\equiv$ Dual Spectral Reciprocity identity (`-0.1680090122978018`) verified to **`8.33e-17`** (Primal–Mid) and **`2.91e-15`** (Primal–Dual, imaginary residual `3.25e-17`).
   - **Attack 2:** Exact sharp Vaughan identity $\max|\Lambda - (A + B - C)| < 10^{-12}$ for all $N \le 200{,}000$; exact zero-aliased FFT additive energy $E_+(f_P)$ vs. direct self-convolution $\sum_s (f_P * f_P)(s)^2$ verified to relative error **`4.71e-16`**; exact cross-energy $E_\times(f, g)$ FFT vs. direct dot product `< 1e-12`; exact 16-shell hyperbola partition of unity `< 1e-12`.

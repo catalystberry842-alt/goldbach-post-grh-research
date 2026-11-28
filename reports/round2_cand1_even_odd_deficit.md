@@ -1,8 +1,8 @@
 # Round 2 Technical Report — Candidate Law 1: The Even–Odd Spectral Parity Deficit Law
 
 **Investigation Track:** Candidate Law 1 (Even–Odd Spectral Parity Deficit Law for Binary Goldbach)  
-**Verification Script:** [`cand1_even_odd_deficit.py`](file:///home/antigravity/goldbach-research/compute/cand1_even_odd_deficit.py)  
-**Machine-Readable Results:** [`cand1_even_odd_results.json`](file:///home/antigravity/goldbach-research/compute/cand1_even_odd_results.json)  
+**Verification Script:** [`cand1_even_odd_deficit.py`](../compute/cand1_even_odd_deficit.py)  
+**Machine-Readable Results:** [`cand1_even_odd_results.json`](../compute/cand1_even_odd_results.json)  
 **Twin Prime Constant:** $C_2 = \prod_{p > 2}(1 - (p-1)^{-2}) = 0.660161815846870\dots$
 
 ---
@@ -59,7 +59,7 @@ $$\sum_{\chi \in \mathcal{X}_N^-} \log q(\chi) - \sum_{\chi \in \mathcal{X}_N^+}
 *(Examples: $N = 2p \implies \log p$; $N = 2^k \implies 2\log 2$; $N = 12, 30, 60, 30030 \implies 0$!)*
 
 ### Computational Verification (Part 1)
-All 6 exact identities were verified across 15 moduli $N \in \{10, 12, 14, 22, 26, 30, 60, 210, 256, 1006, 2310, 4096, 10000, 30030, 50026\}$ and 6 weight families (90 total tests) using CRT multi-dimensional FFTs in [`cand1_even_odd_deficit.py`](file:///home/antigravity/goldbach-research/compute/cand1_even_odd_deficit.py):
+All 6 exact identities were verified across 15 moduli $N \in \{10, 12, 14, 22, 26, 30, 60, 210, 256, 1006, 2310, 4096, 10000, 30030, 50026\}$ and 6 weight families (90 total tests) using CRT multi-dimensional FFTs in [`cand1_even_odd_deficit.py`](../compute/cand1_even_odd_deficit.py):
 
 | Identity Verified | Scope | Maximum Absolute Error |
 | :--- | :--- | :--- |

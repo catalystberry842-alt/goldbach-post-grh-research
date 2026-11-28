@@ -41,7 +41,20 @@
 
 ---
 
-### 3. Lean 4.36.0 Formal Verification Library (`lean/GoldbachResearch`)
+### 3. Round 5 Moonshots: Function-Field Parity Blueprint, Harman Bilinear Phase Diagram & Automated SDP/LP Impossibility Certificates
+* **5A — Function-Field $\mathbb{F}_q[t]$ Parity-Breaking Blueprint & Sawin–Shusterman Engine** ([`reports/round5_function_field_parity.md`](reports/round5_function_field_parity.md), [`compute/round5_function_field_parity.py`](compute/round5_function_field_parity.py)):
+  * Verified Pellet's trace formula $\mu(f) = (-1)^d \chi_2(\operatorname{disc}(f))$ across `23,127` polynomials in 29 exact `(q, d)` rings (`0` mismatches, including $p \mid d$), proved an exact $d = 3$ CM elliptic-curve resonance theorem ($E: y^2 = x^3 + 1$), and directly observed Sawin–Shusterman's beyond-GRH perverse-sheaf cancellation up to **`63.3×` below GRH** (`5.75` actual RMS vs. `363.80` GRH bound at `(q=17, d=4, m=3)` where $m/d = 0.75 > 1/2$), plus Katz $\mathrm{U}(m-1)$ monodromy and an explicit codimension-3 $A_4$ singular stratum (`17/17` zero cancellation at $q=17$).
+  * Pinpoints the **twofold missing object over $\operatorname{Spec}\mathbb{Z}$**: (i) no geometric base $\mathbb{F}_q$ / discriminant Kummer sheaf / perverse-sheaf category supplying the second $q^{-m/2}$ family saving, and (ii) the small-$q$ ("$q = 1$") Betti-growth wall.
+* **5B — Harman's Sieve Type II Phase Diagram, Li & Liu $(1 + a)$ Optimization & Norm-Surface Embeddings** ([`reports/round5_harman_bilinear_sieve.md`](reports/round5_harman_bilinear_sieve.md), [`compute/round5_harman_bilinear_sieve.py`](compute/round5_harman_bilinear_sieve.py)):
+  * **Exact Harman Type II thresholds for Binary Goldbach ($1+1$):** Proves exact zero-loss 4-step theorem at $\alpha \le 2/5$; establishes minimum centered Type II half-widths $w_{\min} = 0.060930$ (`[0.4391, 0.50]`, `0.058840` with switching) at $\theta_I = 1/2$, `0.057814` at $\theta_I = 4/7$, `0.050540` at $\theta_I = 2/3$, crossing over to the 1-step hybrid $w_{\min} \sim 1 - \theta_I \to 0$ with exact closed-form lower bound $\log\frac{\beta(1-\alpha)}{\alpha(1-\beta)} > 0$ for any $[\alpha, \beta] \subset [1/3, 1/2]$ at $\theta_I = 1$.
+  * **Rigorous sharpenings of Li & Liu (June 2026):** Proves Fouvry–Wu Lemma 3.5 is strictly indispensable for $(1 + 1.9)$ (pure BV maxes at $a_{\min} = 1.900206$, $D_{1,1.9} = -0.001827$); optimizes unconditional Prop. 4.3 by **$14.4\times$** in $D_{1,1.9}$ (`+0.006181`, $a_{\min} = 1.899305$); and breaks past the exact switching barrier $a_{\mathrm{crit}} = (2+e)/(1+e) = 1.268941$ via direct linear-sieve optimization to prove **`(1 + 1.24)` under pure $\mathrm{EH}(0.999)$** and **`(1 + 1.23)` under $\mathrm{WEH}(0.999)$** (beating Li & Liu's `(1 + 1.4)` by `0.16–0.17`), while mapping the super-exponential $O((a-1)^{-1}e^{-\frac{1}{a-1}\log\frac{1}{a-1}})$ collapse at $\theta = 1$.
+  * **Norm-surface contrast ($N \le 100\text{k}$):** Contrasts Linnik (`89.9%` even-parity twist survival, `99.0%` BV hyperbola mass) and Friedlander–Iwaniec (`100.0%` $\mathbb{Z}[i]$ bilinear lift, Harman `LB = +0.8732`) against Binary Goldbach (`0.0%` twist survival, empty Type II window, `LB = 0.0000`).
+* **5C — Automated SDP/LP Positivity Search & Adversarial Dual Certificates** ([`reports/round5_sdp_positivity_search.md`](reports/round5_sdp_positivity_search.md), [`compute/round5_sdp_positivity_search.py`](compute/round5_sdp_positivity_search.py)):
+  * Strong duality gap `< 1e-11` across every convex program: degree-12 unrestricted asymmetric Maynard–Tao SDP matches symmetric $M_2 = 1.385933275998180 < 2$ to `4.4e-16` (reproducing Maynard crossings at $k = 5$ under EH and $k = 105$ under BV); full-PSD positive-cone mixtures on $T_N$ stay $\ge 1.83\times\text{–}2.29\times$ the Hardy floor (`1,092×–4,342× S(N)`); conductor-weighted character LPs achieve `1.0000×` gain over uniform even–odd; and explicit adversarial **zero-Goldbach pseudo-prime measures** ($R_x(N) \equiv 0$) match all arithmetic progressions up to $\theta_{\mathrm{LP}} \approx 0.45$ and the exact $L^2$ budget up to $Q = 11$ ($\theta_{L^2} = 0.315$) at $N = 2000$ with exact Farkas/dual-QP certificates at $Q + 1$.
+
+---
+
+### 4. Lean 4.36.0 Formal Verification Library (`lean/GoldbachResearch`)
 
 Self-contained Lean `v4.36.0` library with **zero external dependencies**, **11 modules**, **7,894 lines**, **157 audited headline theorems**, **27.4s clean build**, **0 errors, 0 warnings, 0 `sorry`, 0 custom global axioms**:
 
@@ -56,7 +69,7 @@ Self-contained Lean `v4.36.0` library with **zero external dependencies**, **11 
 | [`L2PositivityLaw.lean`](lean/GoldbachResearch/L2PositivityLaw.lean) | 761 | 17 | Pure-algebraic Reflection Cauchy–Schwarz + unweighted & symmetric-weighted $L^2$ positivity bridges |
 | [`VaughanOperatorSplit.lean`](lean/GoldbachResearch/VaughanOperatorSplit.lean) | 726 | 21 | Exact Short–Short Annihilation ($2M_{\mathrm{odd}}(f_{\mathrm{short}}) = \varphi(N)D(f_{\mathrm{short}})$) + 3-way Vaughan bridge |
 | [`ObstructionsAndSymmetries.lean`](lean/GoldbachResearch/ObstructionsAndSymmetries.lean) | 1,595 | 55 | Exact Palindromic Positivity & Anti-Palindromic Invariance, Half-Interval Deficit Saturation, Mean-Zero Pure-Spectral Reduction, PSD Negative-Spectrum Asymmetry & Countermodel |
-| [`Audit.lean`](lean/GoldbachResearch/Audit.lean) | 194 | — | Automated `#print axioms` verification across all 157 theorems (154 pure-kernel + 3 explicitly segregated 1M native) |
+| [`Audit.lean`](lean/GoldbachResearch/Audit.lean) | 190 | — | Automated `#print axioms` verification across all 157 theorems (154 pure-kernel + 3 explicitly segregated 1M native) |
 
 ---
 
@@ -74,6 +87,9 @@ lake env lean GoldbachResearch/Audit.lean
 python3 -m venv .venv && .venv/bin/pip install numpy scipy sympy mpmath matplotlib
 .venv/bin/python paper/generate_figures.py
 .venv/bin/python compute/round4_spectral_reciprocity_and_decoupling.py
+.venv/bin/python compute/round5_function_field_parity.py
+.venv/bin/python compute/round5_harman_bilinear_sieve.py
+.venv/bin/python compute/round5_sdp_positivity_search.py
 ```
 
 ### Compile LaTeX Preprint
@@ -90,8 +106,8 @@ pdflatex -interaction=nonstopmode goldbach_post_grh_barriers.tex
 ```text
 ├── lean/                   # Self-contained Lean 4.36.0 library (GoldbachResearch, 11 files, 157 audited theorems)
 ├── paper/                  # 26-page arXiv-ready LaTeX preprint (.tex, .pdf, .md) + 4 vector/PNG figures
-├── compute/                # 10 reproducible Python scripts + verified JSON datasets
-├── reports/                # 10 detailed technical audit and research reports across Rounds 1–4
+├── compute/                # 14 reproducible Python scripts + 13 verified JSON datasets (Rounds 1–5)
+├── reports/                # 13 detailed technical audit and research reports across Rounds 1–5
 └── .github/workflows/      # Continuous Integration building Lean 4 and enforcing zero sorryAx
 ```
 

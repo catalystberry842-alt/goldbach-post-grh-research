@@ -1,7 +1,7 @@
 # Round 3B Lean 4 Formalization Report: Obstructions, Palindromic Symmetries, Mean-Zero Pure-Spectral Reduction & PSD Asymmetry
 
 **Project**: `/home/antigravity/goldbach-research/lean` (`GoldbachResearch`)  
-**New Module**: [`GoldbachResearch/ObstructionsAndSymmetries.lean`](file:///home/antigravity/goldbach-research/lean/GoldbachResearch/ObstructionsAndSymmetries.lean) (1,595 lines, 55 audited headline theorems)  
+**New Module**: [`GoldbachResearch/ObstructionsAndSymmetries.lean`](../lean/GoldbachResearch/ObstructionsAndSymmetries.lean) (1,595 lines, 55 audited headline theorems)  
 **Toolchain**: Lean `4.36.0` (Release) & Lake `5.0.0` (zero external dependencies / zero Mathlib)  
 **Integrity Status**: **100% KERNEL-VERIFIED** — **0 `sorry`**, **0 `admit`**, **0 `unsafe`**, **0 custom global `axiom`s**, **0 warnings**, **0 `native_decide`** across all 55 newly audited theorems (and all 154 pure-kernel theorems across the full 11-file project).
 
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-We extended the verified `GoldbachResearch` library (10 files, 6,234 lines, 102 audited theorems) with [`GoldbachResearch/ObstructionsAndSymmetries.lean`](file:///home/antigravity/goldbach-research/lean/GoldbachResearch/ObstructionsAndSymmetries.lean), bringing the complete formalization to **11 files, 7,894 lines, and 157 audited headline theorems** without modifying a single line of the 8 existing proof modules (`Defs.lean`, `Reductions.lean`, `CharacterFilter.lean`, `BoundedVerification.lean`, `ConditionalBridge.lean`, `EvenOddDeficit.lean`, `L2PositivityLaw.lean`, `VaughanOperatorSplit.lean`):
+We extended the verified `GoldbachResearch` library (10 files, 6,234 lines, 102 audited theorems) with [`GoldbachResearch/ObstructionsAndSymmetries.lean`](../lean/GoldbachResearch/ObstructionsAndSymmetries.lean), bringing the complete formalization to **11 files, 7,894 lines, and 157 audited headline theorems** without modifying a single line of the 8 existing proof modules (`Defs.lean`, `Reductions.lean`, `CharacterFilter.lean`, `BoundedVerification.lean`, `ConditionalBridge.lean`, `EvenOddDeficit.lean`, `L2PositivityLaw.lean`, `VaughanOperatorSplit.lean`):
 
 | Module | Role | Lines | Clean Build Time | Audited Theorems | Axioms Used |
 |---|---|---:|---:|---:|---|

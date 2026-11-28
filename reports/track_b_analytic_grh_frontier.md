@@ -2,8 +2,8 @@
 
 **Status:** Complete & Numerically Verified (November 2026 — Post-Alpöge Lean-verified GRH for Dirichlet $L$-functions)  
 **Reproducible Scripts & Data:**
-- [`circle_method_barrier.py`](file:///home/antigravity/goldbach-research/compute/circle_method_barrier.py) $\to$ [`circle_method_barrier_results.json`](file:///home/antigravity/goldbach-research/compute/circle_method_barrier_results.json)
-- [`grh_frontier_diagnostics.py`](file:///home/antigravity/goldbach-research/compute/grh_frontier_diagnostics.py) $\to$ [`grh_frontier_diagnostics_results.json`](file:///home/antigravity/goldbach-research/compute/grh_frontier_diagnostics_results.json)
+- [`circle_method_barrier.py`](../compute/circle_method_barrier.py) $\to$ [`circle_method_barrier_results.json`](../compute/circle_method_barrier_results.json)
+- [`grh_frontier_diagnostics.py`](../compute/grh_frontier_diagnostics.py) $\to$ [`grh_frontier_diagnostics_results.json`](../compute/grh_frontier_diagnostics_results.json)
 
 ---
 
@@ -165,7 +165,7 @@ Because $\theta < 1/2$ is forced by major-arc disjointness, **even under GRH + f
 
 ### 2.3 Numerical Verification of the Short-Interval & Unified Fejér–Minor-Arc Wall
 
-From [`circle_method_barrier_results.json`](file:///home/antigravity/goldbach-research/compute/circle_method_barrier_results.json) (Experiment 5) and [`grh_frontier_diagnostics_results.json`](file:///home/antigravity/goldbach-research/compute/grh_frontier_diagnostics_results.json) (Section 2) at $N = 100{,}000$ ($\log N = 11.5129$, Montgomery–Soundararajan shift $\gamma + \log 2\pi = 2.4151$):
+From [`circle_method_barrier_results.json`](../compute/circle_method_barrier_results.json) (Experiment 5) and [`grh_frontier_diagnostics_results.json`](../compute/grh_frontier_diagnostics_results.json) (Section 2) at $N = 100{,}000$ ($\log N = 11.5129$, Montgomery–Soundararajan shift $\gamma + \log 2\pi = 2.4151$):
 
 | $H$ | Main $HN$ | $\int_0^1 \lvert E_1\rvert^2 K_H$ | $\frac{\text{Err}}{HN}$ ($q=1$) | $\frac{\int \lvert E_1\rvert^2 K_H}{N\log(N/H)}$ | $\frac{\int_{\mathfrak{m}(17)} \lvert S\rvert^2 K_H}{N\log N}$ ($\theta=.25$) | $\frac{\int_{\mathfrak{m}(56)} \lvert S\rvert^2 K_H}{N\log N}$ ($\theta=.35$) | $\frac{\int_{\mathfrak{m}(177)} \lvert S\rvert^2 K_H}{N\log N}$ ($\theta=.45$) | $\frac{\text{Main } HN}{N\log N}$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -220,7 +220,7 @@ Experiment 1 ($Q = \text{round}(0.45 N^{1/3})$, $W = Q$, guaranteed disjoint $2W
 
 ### 3.2 Crucial Diagnostic: Separating Singular-Series Tail from Pure Minor-Arc Noise
 
-Why is $R_{\mathfrak{m}}(99{,}990) = +46{,}368.0$ so large at $Q = 21$ (11.7% of $\text{HL}$), while $R(99{,}990) - \text{HL} = +9{,}735.8$? Because $99{,}990 = 2 \cdot 3^2 \cdot 5 \cdot 11 \cdot 101$ is divisible by many squarefree moduli $q > 21$ ($q = 30, 33, 55, 66, 101, 110, \dots$) whose positive Ramanujan-sum contributions $c_q(N) = \varphi(q)$ sit **inside** $\mathfrak{m}(21)$. Writing $S_Q(N) = \sum_{1 \le q \le Q} \frac{\mu(q)^2}{\varphi(q)^2} c_q(N)$, we decompose $R_{\mathfrak{m}}(N) = \big(S(N) - S_Q(N)\big)N + R_{\text{noise}}(N; Q)$ (from [`grh_frontier_diagnostics_results.json`](file:///home/antigravity/goldbach-research/compute/grh_frontier_diagnostics_results.json)):
+Why is $R_{\mathfrak{m}}(99{,}990) = +46{,}368.0$ so large at $Q = 21$ (11.7% of $\text{HL}$), while $R(99{,}990) - \text{HL} = +9{,}735.8$? Because $99{,}990 = 2 \cdot 3^2 \cdot 5 \cdot 11 \cdot 101$ is divisible by many squarefree moduli $q > 21$ ($q = 30, 33, 55, 66, 101, 110, \dots$) whose positive Ramanujan-sum contributions $c_q(N) = \varphi(q)$ sit **inside** $\mathfrak{m}(21)$. Writing $S_Q(N) = \sum_{1 \le q \le Q} \frac{\mu(q)^2}{\varphi(q)^2} c_q(N)$, we decompose $R_{\mathfrak{m}}(N) = \big(S(N) - S_Q(N)\big)N + R_{\text{noise}}(N; Q)$ (from [`grh_frontier_diagnostics_results.json`](../compute/grh_frontier_diagnostics_results.json)):
 
 | $N$ | $Q$ | $S(N)$ | $S_Q(N)$ | Tail $(S - S_Q)N$ | $R_{\mathfrak{m}}(N)$ | Pure Noise $R_{\mathfrak{m}} - \text{Tail}$ | $R(N) - \text{HL}(N)$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -310,7 +310,7 @@ Experiment 3 verifies this exactly at $N = 50{,}000$ ($Q = 17$) and $N = 100{,}0
 
 ### 5.1 Global Mean-Square Fluctuation & Why Optimal $L^4(E)$ Still Fails to Give $E(X) = 0$
 
-Using FFT convolutions up to $X = 1{,}000{,}000$ (Experiment 4 & [`grh_frontier_diagnostics_results.json`](file:///home/antigravity/goldbach-research/compute/grh_frontier_diagnostics_results.json)), we measured the true global mean-square fluctuation $\sum_{4 \le 2m \le X} (R(2m) - S(2m)\cdot 2m)^2$ alongside the exact Poisson diagonal $D(n) = 2\sum_{m=1}^{n-1} \Lambda(m)^2 \Lambda(n-m)^2 \sim 2 S(n) n (\log n)^2$ and the unweighted prime count $r(n) = \sum_{p+q=n} 1$ (vs. $S(n)\operatorname{Li}_2(n)$):
+Using FFT convolutions up to $X = 1{,}000{,}000$ (Experiment 4 & [`grh_frontier_diagnostics_results.json`](../compute/grh_frontier_diagnostics_results.json)), we measured the true global mean-square fluctuation $\sum_{4 \le 2m \le X} (R(2m) - S(2m)\cdot 2m)^2$ alongside the exact Poisson diagonal $D(n) = 2\sum_{m=1}^{n-1} \Lambda(m)^2 \Lambda(n-m)^2 \sim 2 S(n) n (\log n)^2$ and the unweighted prime count $r(n) = \sum_{p+q=n} 1$ (vs. $S(n)\operatorname{Li}_2(n)$):
 
 | $X$ | $\frac{\sum_{2m \le X} (R - \text{HL})^2}{X^2 (\log X)^2}$ | $\text{RMS}\!\left(\frac{R - \text{HL}}{\sqrt{n}\log n}\right)$ on $[X/2, X]$ | $\mathbb{E}\!\left[\frac{(R-\text{HL})^2}{D(n)}\right]$ | Unweighted $\mathbb{E}\!\left[\frac{(r - S\operatorname{Li}_2)^2}{2 S\operatorname{Li}_2}\right]$ | $\max_{[X/2,X]} \frac{\lvert R-\text{HL}\rvert}{\sqrt{n}\log n}$ | $\min_{[X/2,X]} \frac{R(n)}{S(n)n}$ |
 |---:|---:|---:|---:|---:|---:|---:|

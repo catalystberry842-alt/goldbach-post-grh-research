@@ -2,7 +2,7 @@
 
 **Status:** Complete, Analytically Proved & Numerically Verified ($N \in \{1{,}000, \, 10{,}000, \, 50{,}000, \, 100{,}000\}$, Peak RAM $180.2\text{ MB}$)  
 **Reproducible Script & Dataset:**
-- [`cand3_l2_positivity_and_rigidity.py`](file:///home/antigravity/goldbach-research/compute/cand3_l2_positivity_and_rigidity.py) $\to$ [`cand3_l2_positivity_results.json`](file:///home/antigravity/goldbach-research/compute/cand3_l2_positivity_results.json)
+- [`cand3_l2_positivity_and_rigidity.py`](../compute/cand3_l2_positivity_and_rigidity.py) $\to$ [`cand3_l2_positivity_results.json`](../compute/cand3_l2_positivity_results.json)
 
 ---
 

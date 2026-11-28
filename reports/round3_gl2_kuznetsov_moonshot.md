@@ -2,8 +2,8 @@
 
 **Status:** Complete, Analytically Proved & Numerically Verified ($N$ up to $200{,}000$; runtime `2.40 s`, Peak RAM `54.4 MB`)  
 **Reproducible Code & Verified Dataset:**
-- Script: [`round3_gl2_parity_moonshot.py`](file:///home/antigravity/goldbach-research/compute/round3_gl2_parity_moonshot.py)
-- Raw JSON data: [`round3_gl2_parity_results.json`](file:///home/antigravity/goldbach-research/compute/round3_gl2_parity_results.json)
+- Script: [`round3_gl2_parity_moonshot.py`](../compute/round3_gl2_parity_moonshot.py)
+- Raw JSON data: [`round3_gl2_parity_results.json`](../compute/round3_gl2_parity_results.json)
 - Built-in exact unit checks verified to machine precision: exact 1D rough partition $\mathcal{N}_{1/3} = P_1 + P_2$ and $\mathcal{L}_{1/3} = P_2 - P_1$ ($\max \Omega = 2$ verified for all $N$); exact 2D symmetric identity $\mathcal{L}_{1/3}^{\text{sym}} = P_{2,2} - P_{1,1}$ and $P_{1,2}^{\text{ord}} = P_{2,1}^{\text{ord}}$; neutralized local-parity-twist counterexample with $R_{\text{prime}} = 0$ and $|C_\lambda| < 1.7 \times 10^{-16}$; exact Vaughan identity reconstruction $\max |\Lambda - (A + B - C)| \le 7.5 \times 10^{-15}$ (both sharp and Barban–Vehov smoothed); exact Estermann (1931) polynomial main term matching $D_+(10^5) = 17{,}550{,}370$ to $+2.721\sqrt{N}$ (relative error $4.9 \times 10^{-5}$).
 
 ---
