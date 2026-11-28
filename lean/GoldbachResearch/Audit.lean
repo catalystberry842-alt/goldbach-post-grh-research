@@ -188,3 +188,25 @@ import GoldbachResearch
 #print axioms GoldbachResearch.half_interval_saturation_12_concrete
 #print axioms GoldbachResearch.meanZero_symmetric_weighted_12_concrete
 #print axioms GoldbachResearch.meanZero_symmetric_12_concrete
+
+-- 10. Round 6: Parity-Breaking Candidate Laws 4, 5, and 6 (20 pure-kernel theorems)
+#print axioms GoldbachResearch.int_cauchy_schwarz
+#print axioms GoldbachResearch.int_cauchy_schwarz_2d
+#print axioms GoldbachResearch.numDivisors_ge_four_of_four_divisors
+#print axioms GoldbachResearch.exists_prime_dvd_sq_le_of_not_isPrime
+#print axioms GoldbachResearch.numDivisors_ge_four_of_nonPrime_nonPrimeSq
+#print axioms GoldbachResearch.divisorDefect_le_zero_of_nonPrime_nonPrimeSq
+#print axioms GoldbachResearch.numDivisors_eq_two_of_isPrime
+#print axioms GoldbachResearch.divisorDefect_eq_two_of_isPrime
+#print axioms GoldbachResearch.numDivisors_ge_three_of_isPrime_sq
+#print axioms GoldbachResearch.divisorDefect_le_one_of_isPrime_sq
+#print axioms GoldbachResearch.isPrimeSqBool_eq_true_iff
+#print axioms GoldbachResearch.isGoldbach_of_divisorDefect_pos
+#print axioms GoldbachResearch.strongGoldbach_of_divisorDefect_from_100k_kernel
+#print axioms GoldbachResearch.divisorDefect_concrete_10
+#print axioms GoldbachResearch.palindromic_quad_mod
+#print axioms GoldbachResearch.half_interval_jacobi_pellet_sum
+#print axioms GoldbachResearch.jacobiPellet_concrete_primes_and_semiprimes
+#print axioms GoldbachResearch.bilinearForm_sq_le_l2_mul_gram
+#print axioms GoldbachResearch.bilinearForm_fourth_le_l2_schatten4
+#print axioms GoldbachResearch.strongGoldbach_of_schatten4_hyperbola_from_100k_kernel

@@ -11,3 +11,4 @@ import GoldbachResearch.EvenOddDeficit
 import GoldbachResearch.L2PositivityLaw
 import GoldbachResearch.VaughanOperatorSplit
 import GoldbachResearch.ObstructionsAndSymmetries
+import GoldbachResearch.ParityBreakingLaws

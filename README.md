@@ -51,12 +51,16 @@
   * **Norm-surface contrast ($N \le 100\text{k}$):** Contrasts Linnik (`89.9%` even-parity twist survival, `99.0%` BV hyperbola mass) and Friedlander–Iwaniec (`100.0%` $\mathbb{Z}[i]$ bilinear lift, Harman `LB = +0.8732`) against Binary Goldbach (`0.0%` twist survival, empty Type II window, `LB = 0.0000`).
 * **5C — Automated SDP/LP Positivity Search & Adversarial Dual Certificates** ([`reports/round5_sdp_positivity_search.md`](reports/round5_sdp_positivity_search.md), [`compute/round5_sdp_positivity_search.py`](compute/round5_sdp_positivity_search.py)):
   * Strong duality gap `< 1e-11` across every convex program: degree-12 unrestricted asymmetric Maynard–Tao SDP matches symmetric $M_2 = 1.385933275998180 < 2$ to `4.4e-16` (reproducing Maynard crossings at $k = 5$ under EH and $k = 105$ under BV); full-PSD positive-cone mixtures on $T_N$ stay $\ge 1.83\times\text{–}2.29\times$ the Hardy floor (`1,092×–4,342× S(N)`); conductor-weighted character LPs achieve `1.0000×` gain over uniform even–odd; and explicit adversarial **zero-Goldbach pseudo-prime measures** ($R_x(N) \equiv 0$) match all arithmetic progressions up to $\theta_{\mathrm{LP}} \approx 0.45$ and the exact $L^2$ budget up to $Q = 11$ ($\theta_{L^2} = 0.315$) at $N = 2000$ with exact Farkas/dual-QP certificates at $Q + 1$.
+* **Round 6 — Three New Parity-Breaking Candidate Laws & Exact Formulas (Laws 4, 5, 6)** ([`reports/round6_parity_breaking_laws.md`](reports/round6_parity_breaking_laws.md), [`compute/round6_parity_breaking_laws.py`](compute/round6_parity_breaking_laws.py), [`lean/GoldbachResearch/ParityBreakingLaws.lean`](lean/GoldbachResearch/ParityBreakingLaws.lean)):
+  * **Law 4 (Exact Divisor-Defect & Legendre Sturm–Liouville Wall):** Proves $4 - d(n) > 0 \iff n \in \{p, p^2\}$ (formalized in Lean 4) and derives $\mathbb{E}_{W_P}[d(n)] \sim 2 + \int_0^1 (1-u)(\frac{1}{\theta}-1+u)q'(u)^2\,du/\int_0^1 q(u)^2\,du$; proves at full EH ($\theta = 1/2$) this is literally the odd Legendre Sturm–Liouville problem with ground state $P_1(u) = u$ and exact floor **`4.0000000000`** (while BV $\theta = 1/4$ achieves `6.9360 < 8`, proving $P_2$).
+  * **Law 5 (Exact $\operatorname{Spec}\mathbb{Z}$ Jacobi–Pellet Formula & Half-Interval Palindromic Identity):** Proves $\mu(n) = \mu^2(n)\sum_{b=1}^{n}(\frac{b(b+1)}{n}) = \mu^2(n)[2\sum_{b=1}^{(n-3)/2}(\frac{b(b+1)}{n}) + (\frac{-1}{n})]$ for all odd $n \ge 3$ (`0` mismatches across `1,001` odd $n \le 2{,}001$ and `668` primes $< 5{,}000$; half-interval identity formally proved in Lean 4), maps the exact $f = 1/2, 1$ truncation resonance vs. $O(\sqrt{n})$ noise, and verifies Solovay–Strassen eliminates `100.000%` (`0/2,531`) of $B_2$ semiprimes in $K = 4$ bases.
+  * **Law 6 (Goldbach Hyperbola Operator-Norm & Schatten-4 Determinant Law):** Formally proves $B(\alpha,\beta;\mathcal{M}_N)^4 \le \|\alpha\|_2^4\|\beta\|_2^4\operatorname{tr}((\mathcal{M}_N^\top\mathcal{M}_N)^2)$ in Lean 4, linking directly to Harman's `[0.4391, 0.50]` Type II window; verifies odd hyperbola matrices up to $N = 524{,}288$ match the exact Marchenko–Pastur RMT edge within `0.6%` (`105.84` vs. `105.20`), while adversarial Goldbach-deletion surgery ($R(N) \equiv 0$) triggers a `1.59×–6.51×` top-singular-value spike (`v_p^T M v_p`: `-5.28` $\to$ `+111.56`).
 
 ---
 
 ### 4. Lean 4.36.0 Formal Verification Library (`lean/GoldbachResearch`)
 
-Self-contained Lean `v4.36.0` library with **zero external dependencies**, **11 modules**, **7,894 lines**, **157 audited headline theorems**, **27.4s clean build**, **0 errors, 0 warnings, 0 `sorry`, 0 custom global axioms**:
+Self-contained Lean `v4.36.0` library with **zero external dependencies**, **12 modules**, **8,708 lines**, **177 audited headline theorems**, **0 errors, 0 warnings, 0 `sorry`, 0 custom global axioms**:
 
 | Module | Lines | Audited Theorems | Key Formally Proved Results |
 | --- | ---: | ---: | --- |
@@ -69,7 +73,8 @@ Self-contained Lean `v4.36.0` library with **zero external dependencies**, **11 
 | [`L2PositivityLaw.lean`](lean/GoldbachResearch/L2PositivityLaw.lean) | 761 | 17 | Pure-algebraic Reflection Cauchy–Schwarz + unweighted & symmetric-weighted $L^2$ positivity bridges |
 | [`VaughanOperatorSplit.lean`](lean/GoldbachResearch/VaughanOperatorSplit.lean) | 726 | 21 | Exact Short–Short Annihilation ($2M_{\mathrm{odd}}(f_{\mathrm{short}}) = \varphi(N)D(f_{\mathrm{short}})$) + 3-way Vaughan bridge |
 | [`ObstructionsAndSymmetries.lean`](lean/GoldbachResearch/ObstructionsAndSymmetries.lean) | 1,595 | 55 | Exact Palindromic Positivity & Anti-Palindromic Invariance, Half-Interval Deficit Saturation, Mean-Zero Pure-Spectral Reduction, PSD Negative-Spectrum Asymmetry & Countermodel |
-| [`Audit.lean`](lean/GoldbachResearch/Audit.lean) | 190 | — | Automated `#print axioms` verification across all 157 theorems (154 pure-kernel + 3 explicitly segregated 1M native) |
+| [`ParityBreakingLaws.lean`](lean/GoldbachResearch/ParityBreakingLaws.lean) | 791 | 20 | **Round 6 (Laws 4–6):** Exact Divisor-Defect Positivity Law & `100k` bridge, Palindromic Half-Interval Jacobi–Pellet Identity, Pure-Algebraic Schatten-4 Bilinear Determinant Inequality & `100k` bridge |
+| [`Audit.lean`](lean/GoldbachResearch/Audit.lean) | 212 | — | Automated `#print axioms` verification across all 177 theorems (174 pure-kernel + 3 explicitly segregated 1M native) |
 
 ---
 
@@ -90,6 +95,7 @@ python3 -m venv .venv && .venv/bin/pip install numpy scipy sympy mpmath matplotl
 .venv/bin/python compute/round5_function_field_parity.py
 .venv/bin/python compute/round5_harman_bilinear_sieve.py
 .venv/bin/python compute/round5_sdp_positivity_search.py
+.venv/bin/python compute/round6_parity_breaking_laws.py
 ```
 
 ### Compile LaTeX Preprint
@@ -104,10 +110,10 @@ pdflatex -interaction=nonstopmode goldbach_post_grh_barriers.tex
 ## Repository Structure
 
 ```text
-├── lean/                   # Self-contained Lean 4.36.0 library (GoldbachResearch, 11 files, 157 audited theorems)
+├── lean/                   # Self-contained Lean 4.36.0 library (GoldbachResearch, 12 files, 177 audited theorems)
 ├── paper/                  # 26-page arXiv-ready LaTeX preprint (.tex, .pdf, .md) + 4 vector/PNG figures
-├── compute/                # 14 reproducible Python scripts + 13 verified JSON datasets (Rounds 1–5)
-├── reports/                # 13 detailed technical audit and research reports across Rounds 1–5
+├── compute/                # 15 reproducible Python scripts + 14 verified JSON datasets (Rounds 1–6)
+├── reports/                # 14 detailed technical audit and research reports across Rounds 1–6
 └── .github/workflows/      # Continuous Integration building Lean 4 and enforcing zero sorryAx
 ```
 
