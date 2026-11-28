@@ -12,3 +12,4 @@ import GoldbachResearch.L2PositivityLaw
 import GoldbachResearch.VaughanOperatorSplit
 import GoldbachResearch.ObstructionsAndSymmetries
 import GoldbachResearch.ParityBreakingLaws
+import GoldbachResearch.HypersurfaceDispersion

@@ -210,3 +210,29 @@ import GoldbachResearch
 #print axioms GoldbachResearch.bilinearForm_sq_le_l2_mul_gram
 #print axioms GoldbachResearch.bilinearForm_fourth_le_l2_schatten4
 #print axioms GoldbachResearch.strongGoldbach_of_schatten4_hyperbola_from_100k_kernel
+
+-- 11. Round 7: Dyadic Schatten-2^{j+2} Hierarchy, C4 Decomposition, N^{1/3} Trichotomy & Kloosterman Zero-Mode (23 pure-kernel theorems)
+#print axioms GoldbachResearch.gramPow_symm
+#print axioms GoldbachResearch.sum_matVec_sq_eq_quadForm_sq
+#print axioms GoldbachResearch.quadForm_nonneg_of_gramPow
+#print axioms GoldbachResearch.quadForm_sq_le_l2_mul_quadForm_sq
+#print axioms GoldbachResearch.quadForm_sq_le_l2_sq_mul_traceSq
+#print axioms GoldbachResearch.gramQuad_dyadic_le_traceSq
+#print axioms GoldbachResearch.bilinearForm_dyadic_schatten_hierarchy
+#print axioms GoldbachResearch.bilinearForm_eighth_le_l2_schatten8
+#print axioms GoldbachResearch.diagDegenerate_nonneg
+#print axioms GoldbachResearch.intSum_diag_offDiag_split
+#print axioms GoldbachResearch.diagCol_add_strictC4_eq_rowGramOffDiagSq
+#print axioms GoldbachResearch.rowGramOffDiagSq_nonneg
+#print axioms GoldbachResearch.schatten4Trace_eq_deg_plus_c4
+#print axioms GoldbachResearch.strongGoldbach_of_c4_determinant_from_100k_kernel
+#print axioms GoldbachResearch.exists_prime_dvd_of_ge_two
+#print axioms GoldbachResearch.prime_or_semiprime_of_rough_lt_cube
+#print axioms GoldbachResearch.semiprime_of_rough_shift_not_isGoldbach
+#print axioms GoldbachResearch.isRoughGeBool_eq_true_iff
+#print axioms GoldbachResearch.isSemiprimeGeBool_eq_true_iff
+#print axioms GoldbachResearch.isGoldbach_of_roughShiftCount_gt_semiprimeShiftCount
+#print axioms GoldbachResearch.strongGoldbach_of_cubeRoot_semiprime_bound_from_100k_kernel
+#print axioms GoldbachResearch.cubeRoot_trichotomy_concrete_30
+#print axioms GoldbachResearch.poisson_zero_mode_vanishes_of_gt_width
+

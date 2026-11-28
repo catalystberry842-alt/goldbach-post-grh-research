@@ -35,7 +35,7 @@ jobs:
           fi
           COUNT=$(echo "$AUDIT_OUT" | grep -cE "depends on axioms|does not depend on any axioms")
           echo "Verified audited theorems: $COUNT"
-          test "$COUNT" -ge 177
+          test "$COUNT" -ge 200
           if grep -rnE "^\s*(sorry|admit|axiom|unsafe)\b" GoldbachResearch/ GoldbachResearch.lean; then
             echo "FAILED: Forbidden declaration found!"
             exit 1
